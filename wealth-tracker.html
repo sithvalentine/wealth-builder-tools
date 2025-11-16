@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wealth Builder Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 968px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .total-wealth {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .total-wealth h2 {
+            color: white;
+            justify-content: center;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .wealth-amount {
+            font-size: 56px;
+            font-weight: bold;
+            margin: 20px 0;
+            letter-spacing: -2px;
+        }
+
+        .wealth-subtitle {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Accounts Section */
+        .add-account-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .add-account-form input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .add-account-form input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+        }
+
+        .account-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .account-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .account-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .account-info {
+            flex: 1;
+        }
+
+        .account-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .account-balance {
+            color: #667eea;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .account-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .account-input {
+            width: 120px;
+            padding: 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        /* Milestones Section */
+        .milestones-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .milestone {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .milestone.achieved {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            border: 2px solid #4caf50;
+        }
+
+        .milestone.achieved::before {
+            content: "✓";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 24px;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .milestone-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .milestone-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .milestone-amount {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .milestone.achieved .milestone-amount {
+            color: #2e7d32;
+        }
+
+        .milestone-progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .milestone-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .milestone.achieved .milestone-progress-fill {
+            background: linear-gradient(90deg, #4caf50 0%, #81c784 100%);
+        }
+
+        .milestone-status {
+            font-size: 13px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .milestone.achieved .milestone-status {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        /* Achievement Popup */
+        .achievement-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            max-width: 400px;
+        }
+
+        .achievement-popup.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .achievement-popup .trophy {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 0.5s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        .achievement-popup h3 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .achievement-popup p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* Data Management */
+        .data-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Wealth Builder Tracker</h1>
+            <p>Track your journey to financial freedom</p>
+        </div>
+
+        <div class="main-grid">
+            <!-- Total Wealth Card -->
+            <div class="card total-wealth">
+                <h2>Total Net Worth</h2>
+                <div class="wealth-amount" id="total-wealth">$0.00</div>
+                <div class="wealth-subtitle">Across all accounts</div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="total-accounts">0</div>
+                        <div class="stat-label">Accounts</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="milestones-achieved">0</div>
+                        <div class="stat-label">Milestones</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="next-milestone">$1K</div>
+                        <div class="stat-label">Next Goal</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accounts Card -->
+            <div class="card">
+                <h2>📊 Your Accounts</h2>
+
+                <div class="add-account-form">
+                    <input type="text" id="account-name" placeholder="Account name (e.g., Roth IRA, 401K)" />
+                    <button class="btn" onclick="addAccount()">Add Account</button>
+                </div>
+
+                <div id="account-list" class="account-list">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🏦</div>
+                        <p>No accounts yet. Add your first account to start tracking!</p>
+                    </div>
+                </div>
+
+                <div class="data-actions">
+                    <button class="btn btn-secondary" onclick="exportData()">Export Data</button>
+                    <button class="btn btn-danger" onclick="clearAllData()">Clear All</button>
+                </div>
+            </div>
+
+            <!-- Milestones Card -->
+            <div class="card">
+                <h2>🏆 Milestones</h2>
+                <div id="milestones-list" class="milestones-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievement Popup -->
+    <div class="overlay" id="overlay" onclick="closeAchievement()"></div>
+    <div class="achievement-popup" id="achievement-popup">
+        <div class="trophy">🏆</div>
+        <h3 id="achievement-title">Milestone Reached!</h3>
+        <p id="achievement-message">You've achieved a new milestone!</p>
+        <button class="btn" onclick="closeAchievement()">Awesome!</button>
+    </div>
+
+    <script>
+        // Milestone definitions
+        const MILESTONES = [
+            { id: 1, name: "First Steps", amount: 1000, emoji: "🌱" },
+            { id: 2, name: "Building Momentum", amount: 5000, emoji: "🚀" },
+            { id: 3, name: "Five Figure Club", amount: 10000, emoji: "💪" },
+            { id: 4, name: "Serious Saver", amount: 50000, emoji: "🔥" },
+            { id: 5, name: "Six Figures!", amount: 100000, emoji: "💎" },
+            { id: 6, name: "Quarter Million", amount: 250000, emoji: "👑" },
+            { id: 7, name: "Half Millionaire", amount: 500000, emoji: "🦅" },
+            { id: 8, name: "MILLIONAIRE", amount: 1000000, emoji: "🎯" }
+        ];
+
+        // Load data from localStorage
+        let accounts = JSON.parse(localStorage.getItem('wealthAccounts')) || [];
+        let achievedMilestones = JSON.parse(localStorage.getItem('achievedMilestones')) || [];
+
+        // Initialize app
+        function init() {
+            renderAccounts();
+            renderMilestones();
+            updateTotalWealth();
+        }
+
+        // Add new account
+        function addAccount() {
+            const nameInput = document.getElementById('account-name');
+            const name = nameInput.value.trim();
+
+            if (!name) {
+                alert('Please enter an account name');
+                return;
+            }
+
+            const account = {
+                id: Date.now(),
+                name: name,
+                balance: 0
+            };
+
+            accounts.push(account);
+            saveData();
+            nameInput.value = '';
+            renderAccounts();
+            updateTotalWealth();
+        }
+
+        // Update account balance
+        function updateBalance(accountId, newBalance) {
+            const account = accounts.find(a => a.id === accountId);
+            if (account) {
+                const oldTotal = getTotalWealth();
+                account.balance = parseFloat(newBalance) || 0;
+                saveData();
+
+                const newTotal = getTotalWealth();
+                checkMilestones(oldTotal, newTotal);
+                renderMilestones();
+                updateTotalWealth();
+            }
+        }
+
+        // Delete account
+        function deleteAccount(accountId) {
+            if (confirm('Are you sure you want to delete this account?')) {
+                accounts = accounts.filter(a => a.id !== accountId);
+                saveData();
+                renderAccounts();
+                updateTotalWealth();
+                renderMilestones();
+            }
+        }
+
+        // Render accounts list
+        function renderAccounts() {
+            const container = document.getElementById('account-list');
+
+            if (accounts.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🏦</div>
+                        <p>No accounts yet. Add your first account to start tracking!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = accounts.map(account => `
+                <div class="account-item">
+                    <div class="account-info">
+                        <div class="account-name">${escapeHtml(account.name)}</div>
+                        <div class="account-balance">${formatCurrency(account.balance)}</div>
+                    </div>
+                    <div class="account-actions">
+                        <input
+                            type="number"
+                            class="account-input"
+                            value="${account.balance}"
+                            step="0.01"
+                            oninput="updateBalance(${account.id}, this.value)"
+                            placeholder="Amount"
+                        />
+                        <button class="btn btn-small btn-danger" onclick="deleteAccount(${account.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render milestones
+        function renderMilestones() {
+            const container = document.getElementById('milestones-list');
+            const totalWealth = getTotalWealth();
+
+            container.innerHTML = MILESTONES.map(milestone => {
+                const achieved = totalWealth >= milestone.amount;
+                const progress = Math.min((totalWealth / milestone.amount) * 100, 100);
+                const remaining = milestone.amount - totalWealth;
+
+                return `
+                    <div class="milestone ${achieved ? 'achieved' : ''}">
+                        <div class="milestone-header">
+                            <div class="milestone-name">${milestone.emoji} ${milestone.name}</div>
+                            <div class="milestone-amount">${formatCurrency(milestone.amount)}</div>
+                        </div>
+                        <div class="milestone-progress-bar">
+                            <div class="milestone-progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                        <div class="milestone-status">
+                            ${achieved
+                                ? '🎉 Milestone Achieved!'
+                                : `${formatCurrency(remaining)} to go (${progress.toFixed(1)}% complete)`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update total wealth display
+        function updateTotalWealth() {
+            const total = getTotalWealth();
+            document.getElementById('total-wealth').textContent = formatCurrency(total);
+            document.getElementById('total-accounts').textContent = accounts.length;
+
+            const achieved = MILESTONES.filter(m => total >= m.amount).length;
+            document.getElementById('milestones-achieved').textContent = `${achieved}/${MILESTONES.length}`;
+
+            const nextMilestone = MILESTONES.find(m => total < m.amount);
+            document.getElementById('next-milestone').textContent = nextMilestone
+                ? formatCurrency(nextMilestone.amount).replace('.00', '')
+                : '🎯 MAX';
+        }
+
+        // Calculate total wealth
+        function getTotalWealth() {
+            return accounts.reduce((sum, account) => sum + account.balance, 0);
+        }
+
+        // Check for new milestone achievements
+        function checkMilestones(oldTotal, newTotal) {
+            MILESTONES.forEach(milestone => {
+                if (oldTotal < milestone.amount && newTotal >= milestone.amount) {
+                    if (!achievedMilestones.includes(milestone.id)) {
+                        achievedMilestones.push(milestone.id);
+                        saveData();
+                        showAchievement(milestone);
+                    }
+                }
+            });
+        }
+
+        // Show achievement popup
+        function showAchievement(milestone) {
+            document.getElementById('achievement-title').textContent =
+                `${milestone.emoji} ${milestone.name}!`;
+            document.getElementById('achievement-message').textContent =
+                `Congratulations! You've reached ${formatCurrency(milestone.amount)}!`;
+
+            document.getElementById('overlay').classList.add('show');
+            document.getElementById('achievement-popup').classList.add('show');
+
+            // Confetti effect (visual celebration)
+            setTimeout(() => {
+                // Auto-close after 5 seconds
+                closeAchievement();
+            }, 5000);
+        }
+
+        // Close achievement popup
+        function closeAchievement() {
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('achievement-popup').classList.remove('show');
+        }
+
+        // Export data as JSON
+        function exportData() {
+            const data = {
+                accounts: accounts,
+                achievedMilestones: achievedMilestones,
+                totalWealth: getTotalWealth(),
+                exportDate: new Date().toISOString()
+            };
+
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `wealth-tracker-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+
+            URL.revokeObjectURL(url);
+        }
+
+        // Clear all data
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear ALL data? This cannot be undone!')) {
+                if (confirm('Really sure? This will delete all your accounts and progress!')) {
+                    accounts = [];
+                    achievedMilestones = [];
+                    saveData();
+                    renderAccounts();
+                    renderMilestones();
+                    updateTotalWealth();
+                }
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('wealthAccounts', JSON.stringify(accounts));
+            localStorage.setItem('achievedMilestones', JSON.stringify(achievedMilestones));
+        }
+
+        // Utility functions
+        function formatCurrency(amount) {
+            return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>

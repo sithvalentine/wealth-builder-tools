@@ -43,7 +43,10 @@ button:active { transform: translateY(0); }
 <body>
 <!-- Top Ad -->
 <div class="ad-banner">
-<ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" data-ad-client="ca-pub-6409027472747425" data-ad-slot="6666666666"></ins>
+<ins class="adsbygoogle"
+style="display:inline-block;width:728px;height:90px"
+data-ad-client="ca-pub-6409027472747425"
+data-ad-slot="6666666666"></ins>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 
@@ -55,7 +58,13 @@ button:active { transform: translateY(0); }
 <label for="income">Monthly Income</label>
 <div class="input-wrapper">
 <span class="currency-symbol">$</span>
-<input type="number" id="income" placeholder="Enter your monthly income" min="0" step="0.01">
+<input
+type="number"
+id="income"
+placeholder="Enter your monthly income"
+min="0"
+step="0.01"
+>
 </div>
 </div>
 
@@ -96,20 +105,41 @@ button:active { transform: translateY(0); }
 </div>
 
 <script>
+// Auto-calculate on input
 document.getElementById('income').addEventListener('input', calculateBudget);
+
 function calculateBudget() {
 const income = parseFloat(document.getElementById('income').value);
-if (!income || income <= 0) { document.getElementById('results').classList.add('hidden'); return; }
+
+if (!income || income <= 0) {
+document.getElementById('results').classList.add('hidden');
+return;
+}
+
+// Calculate allocations
 const needs = income * 0.50;
 const wealthBuilding = income * 0.30;
 const wants = income * 0.20;
+
+// Update display
 document.getElementById('needs-amount').textContent = formatCurrency(needs);
 document.getElementById('savings-amount').textContent = formatCurrency(wealthBuilding);
 document.getElementById('wants-amount').textContent = formatCurrency(wants);
+
+// Show results
 document.getElementById('results').classList.remove('hidden');
 }
-function formatCurrency(amount) { return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-document.getElementById('income').addEventListener('keypress', function(event) { if (event.key === 'Enter') { calculateBudget(); } });
+
+function formatCurrency(amount) {
+return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+// Enter key trigger
+document.getElementById('income').addEventListener('keypress', function(event) {
+if (event.key === 'Enter') {
+calculateBudget();
+}
+});
 </script>
 
 <!-- Content Section -->
@@ -127,320 +157,5 @@ document.getElementById('income').addEventListener('keypress', function(event) {
 <li style="font-size:1.1rem;color:rgba(255,255,255,0.85);line-height:1.75;margin-bottom:6px;">Use the 24-hour rule before making unplanned purchases over $50</li>
 </ul>
 </div>
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wealth Builder Budget Calculator</title>
-
-    <!-- Google AdSense -->
-    <meta name="google-adsense-account" content="ca-pub-6409027472747425">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6409027472747425"
-      crossorigin="anonymous"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .ad-banner {
-            width: 100%;
-            max-width: 728px;
-            min-height: 90px;
-            margin-bottom: 18px;
-            text-align: center;
-        }
-
-        .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 500px;
-            width: 100%;
-            padding: 40px;
-        }
-
-        h1 {
-            color: #333;
-            text-align: center;
-            margin-bottom: 10px;
-            font-size: 28px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 14px;
-        }
-
-        .input-group {
-            margin-bottom: 30px;
-        }
-
-        label {
-            display: block;
-            color: #555;
-            font-weight: 600;
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-
-        .input-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .currency-symbol {
-            position: absolute;
-            left: 15px;
-            color: #667eea;
-            font-weight: bold;
-            font-size: 18px;
-        }
-
-        input[type="number"] {
-            width: 100%;
-            padding: 15px 15px 15px 35px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-size: 18px;
-            transition: all 0.3s ease;
-        }
-
-        input[type="number"]:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-
-        .results {
-            margin-top: 30px;
-        }
-
-        .result-card {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 15px;
-            transition: transform 0.2s ease;
-        }
-
-        .result-card:hover {
-            transform: translateY(-2px);
-        }
-
-        .result-card.needs {
-            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-        }
-
-        .result-card.wants {
-            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
-        }
-
-        .result-card.savings {
-            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
-        }
-
-        .result-label {
-            font-size: 14px;
-            color: #555;
-            margin-bottom: 5px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .result-percentage {
-            font-size: 12px;
-            font-weight: bold;
-            opacity: 0.8;
-        }
-
-        .result-amount {
-            font-size: 32px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        .result-description {
-            font-size: 12px;
-            color: #666;
-            margin-top: 5px;
-            font-style: italic;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        button {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        button:active {
-            transform: translateY(0);
-        }
-
-        .info-box {
-            background: #f0f4ff;
-            border-left: 4px solid #667eea;
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 5px;
-            font-size: 13px;
-            color: #555;
-        }
-
-        .info-box strong {
-            color: #667eea;
-        }
-    </style>
-</head>
-<body>
-    <!-- Top Ad -->
-    <div class="ad-banner">
-      <ins class="adsbygoogle"
-           style="display:inline-block;width:728px;height:90px"
-           data-ad-client="ca-pub-6409027472747425"
-           data-ad-slot="6666666666"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
-
-    <div class="container">
-        <h1>Wealth Builder Calculator</h1>
-        <p class="subtitle">Smart budgeting for your financial future</p>
-
-        <div class="input-group">
-            <label for="income">Monthly Income</label>
-            <div class="input-wrapper">
-                <span class="currency-symbol">$</span>
-                <input
-                    type="number"
-                    id="income"
-                    placeholder="Enter your monthly income"
-                    min="0"
-                    step="0.01"
-                >
-            </div>
-        </div>
-
-        <button onclick="calculateBudget()">Calculate My Budget</button>
-
-        <div id="results" class="results hidden">
-            <div class="result-card needs">
-                <div class="result-label">
-                    <span>Needs</span>
-                    <span class="result-percentage">50%</span>
-                </div>
-                <div class="result-amount" id="needs-amount">$0</div>
-                <div class="result-description">Essential expenses (rent, utilities, groceries, insurance)</div>
-            </div>
-
-            <div class="result-card wants">
-                <div class="result-label">
-                    <span>Wants</span>
-                    <span class="result-percentage">20%</span>
-                </div>
-                <div class="result-amount" id="wants-amount">$0</div>
-                <div class="result-description">Lifestyle & entertainment (dining out, hobbies, subscriptions)</div>
-            </div>
-
-            <div class="result-card savings">
-                <div class="result-label">
-                    <span>Savings & Investments</span>
-                    <span class="result-percentage">30%</span>
-                </div>
-                <div class="result-amount" id="savings-amount">$0</div>
-                <div class="result-description">Emergency fund, retirement, investments, debt repayment</div>
-            </div>
-        </div>
-
-        <div class="info-box">
-            <strong>The 50/20/30 Rule:</strong> Allocate 50% to needs, 20% to wants, and 30% to savings/investments. This aggressive savings approach helps young professionals build wealth faster.
-        </div>
-    </div>
-
-    <script>
-        // Auto-calculate on input
-        document.getElementById('income').addEventListener('input', calculateBudget);
-
-        function calculateBudget() {
-            const income = parseFloat(document.getElementById('income').value);
-
-            if (!income || income <= 0) {
-                document.getElementById('results').classList.add('hidden');
-                return;
-            }
-
-            // Calculate allocations
-            const needs = income * 0.50;
-            const wants = income * 0.20;
-            const savings = income * 0.30;
-
-            // Update display
-            document.getElementById('needs-amount').textContent = formatCurrency(needs);
-            document.getElementById('wants-amount').textContent = formatCurrency(wants);
-            document.getElementById('savings-amount').textContent = formatCurrency(savings);
-
-            // Show results
-            document.getElementById('results').classList.remove('hidden');
-        }
-
-        function formatCurrency(amount) {
-            return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-        }
-
-        // Enter key trigger
-        document.getElementById('income').addEventListener('keypress', function(event) {
-            if (event.key === 'Enter') {
-                calculateBudget();
-            }
-        });
-    </script>
-
-    <!-- Content Section -->
-    <div style="max-width:600px;margin:32px auto 0;background:rgba(255,255,255,0.12);border-radius:16px;padding:28px 32px;color:#fff;">
-      <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:14px;">Understanding the 50/20/30 Budget Rule</h2>
-      <p style="font-size:1.13rem;line-height:1.8;color:rgba(255,255,255,0.9);margin-bottom:12px;">The 50/20/30 rule is one of the most popular personal budgeting frameworks because of its simplicity. Divide your monthly take-home income into three categories: 50% for essential needs, 20% for lifestyle wants, and 30% for savings and investments. This balance gives you financial security while still allowing room to enjoy your money today.</p>
-      <p style="font-size:1.13rem;line-height:1.8;color:rgba(255,255,255,0.9);margin-bottom:12px;">Essential <strong>needs</strong> include rent or mortgage payments, utilities, groceries, transportation, health insurance, and minimum loan payments — anything you genuinely can't live without. <strong>Wants</strong> are the lifestyle choices that make life enjoyable: dining out, streaming services, travel, hobbies, and entertainment. <strong>Savings</strong> includes your emergency fund, retirement accounts like a 401(k) or IRA, investment contributions, and any extra payments toward debt.</p>
-      <h3 style="font-size:1.19rem;font-weight:700;margin:18px 0 8px;">Why 30% Savings?</h3>
-      <p style="font-size:1.13rem;line-height:1.8;color:rgba(255,255,255,0.9);margin-bottom:12px;">Saving 30% of your income is an aggressive but achievable target that sets you up for long-term financial independence. At this rate, you're building an emergency fund, contributing to retirement, and potentially investing — all at the same time. Even if you can't hit 30% right away, this calculator helps you see exactly where you stand and what's possible.</p>
-      <h3 style="font-size:1.19rem;font-weight:700;margin:18px 0 8px;">Tips for Sticking to Your Budget</h3>
-      <ul style="padding-left:20px;margin-top:8px;">
-        <li style="font-size:1.1rem;color:rgba(255,255,255,0.85);line-height:1.75;margin-bottom:6px;">Automate your savings — transfer money to savings the day you get paid, before you can spend it</li>
-        <li style="font-size:1.1rem;color:rgba(255,255,255,0.85);line-height:1.75;margin-bottom:6px;">Track your spending for one month to see where your money actually goes</li>
-        <li style="font-size:1.1rem;color:rgba(255,255,255,0.85);line-height:1.75;margin-bottom:6px;">Review your budget whenever your income or major expenses change</li>
-        <li style="font-size:1.1rem;color:rgba(255,255,255,0.85);line-height:1.75;margin-bottom:6px;">Use the 24-hour rule before making unplanned purchases over $50</li>
-      </ul>
-    </div>
 </body>
 </html>
